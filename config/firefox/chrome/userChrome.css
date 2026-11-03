@@ -256,6 +256,12 @@
   border-radius: 4px !important;
 }
 
+/* Container color line: nova draws it 3px below the tab's top edge, which
+ * leaves it crowding the favicon and title. Pin it to the top edge. */
+:root {
+  --tab-context-line-block-offset: 0px !important;
+}
+
 /* Active tab */
 /* Use outline, not border: .tab-background has a fixed width in the collapsed
  * sidebar (--tab-collapsed-background-width), so a border grows the box by 2px
