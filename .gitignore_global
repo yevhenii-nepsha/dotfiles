@@ -167,3 +167,5 @@ secrets.yaml
 .terraform/
 terraform.tfvars
 
+
+**/.claude/settings.local.json
