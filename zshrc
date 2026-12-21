@@ -92,6 +92,9 @@ zsolo() {
   zellij attach "$s"
 }
 
+# System
+alias sysupdate="brew update && brew upgrade --greedy && brew cleanup"
+
 # Python
 alias pvd="deactivate"
 
