@@ -802,3 +802,18 @@ tooltip {
 .tab-icon-sound[soundplaying-paused="true"] {
   color: var(--moonfly-crimson) !important;
 }
+
+/* ============================================================================
+ * LIGHT MODE: SELECTED TAB
+ * ============================================================================ */
+
+/* grey15 is a border colour in the light palette, which would make the
+ * selected tab grey. Give it its own white background; the blue outline and
+ * border come from the rules above. Kept at the end so it wins over them. */
+@media (prefers-color-scheme: light) {
+  .tabbrowser-tab[selected] .tab-background,
+  .vertical-tab[selected],
+  .vertical-tab[visuallyselected] {
+    background-color: #ffffff !important;
+  }
+}
