@@ -71,6 +71,59 @@
   color-scheme: dark !important;
 }
 
+/* Light moonfly: applies when macOS is in Light mode.
+ * In this block the variables name roles, not colours: --moonfly-black is
+ * the window background and --moonfly-white the main text, so the rules
+ * below work unchanged in both modes. Accents keep moonfly hues, darkened
+ * to read on a light background. */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light !important;
+
+    /* Background and foreground */
+    --moonfly-black: #eeeeee;
+    --moonfly-white: #262626;
+    --moonfly-white-bright: #121212;
+
+    /* Grey scale */
+    --moonfly-grey0: #e6eaf7;
+    --moonfly-grey7: #f6f6f6;
+    --moonfly-grey11: #fafafa;
+    --moonfly-grey13: #ffffff;
+    --moonfly-grey15: #d0d0d0;
+    --moonfly-grey16: #dcdcdc;
+    --moonfly-grey18: #e4e4e4;
+    --moonfly-grey23: #c8c8c8;
+    --moonfly-grey27: #bcbcbc;
+    --moonfly-grey30: #a8a8a8;
+    --moonfly-grey35: #b2b2b2;
+    --moonfly-grey39: #9a9a9a;
+    --moonfly-grey50: #8a8a8a;
+    --moonfly-grey58: #6c6c6c;
+    --moonfly-grey62: #585858;
+    --moonfly-grey70: #4e4e4e;
+
+    /* Core colors */
+    --moonfly-red: #cc3b3b;
+    --moonfly-crimson: #d1356e;
+    --moonfly-orange: #b0602a;
+    --moonfly-yellow: #9c7a22;
+    --moonfly-khaki: #7d7d2e;
+    --moonfly-green: #4f8a1f;
+    --moonfly-emerald: #138a60;
+    --moonfly-turquoise: #1d8574;
+    --moonfly-sky: #2a72c9;
+    --moonfly-blue: #3d63d6;
+    --moonfly-lavender: #5f5fc4;
+    --moonfly-violet: #9a4fbb;
+    --moonfly-purple: #7448d6;
+
+    /* Selection */
+    --moonfly-selection: #c9d5f7;
+    --moonfly-selection-text: #1c2f66;
+  }
+}
+
 /* Global font */
 * {
   font-family: var(--moonfly-font) !important;
