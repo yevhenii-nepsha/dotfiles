@@ -67,15 +67,25 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": true,
-    "astral@astral-sh": true
+    "astral@astral-sh": true,
+    "screenwriting@screenwriting-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "screenwriting-skills": {
+      "source": {
+        "source": "github",
+        "repo": "jtydhr88/screenwriting-skills"
+      }
+    }
   },
   "outputStyle": "default",
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
-  "autoUpdatesChannel": "stable",
+  "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "prefersReducedMotion": true,
   "autoDreamEnabled": true,
+  "skipWorkflowUsageWarning": true,
   "preferredNotifChannel": "kitty",
   "remoteControlAtStartup": false,
   "inputNeededNotifEnabled": true,
