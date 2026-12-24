@@ -68,13 +68,24 @@
     "frontend-design@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": true,
     "astral@astral-sh": true,
-    "screenwriting@screenwriting-skills": true
+    "screenwriting@screenwriting-skills": true,
+    "bmad-core-tools@bmad": true,
+    "bmad-method@bmad": true,
+    "bmad-tea@bmad": true,
+    "bmad-creative@bmad": true,
+    "bmad-toolsmith@bmad": true
   },
   "extraKnownMarketplaces": {
     "screenwriting-skills": {
       "source": {
         "source": "github",
         "repo": "jtydhr88/screenwriting-skills"
+      }
+    },
+    "bmad": {
+      "source": {
+        "source": "github",
+        "repo": "bmad-code-org/bmad-plugins"
       }
     }
   },
