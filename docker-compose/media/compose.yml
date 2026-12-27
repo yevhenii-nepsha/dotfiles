@@ -30,7 +30,7 @@ services:
     container_name: qbittorrent
     restart: unless-stopped
     ports:
-      # Bind to localhost only for security
+      # Web UI is reachable from the LAN and protected by its password
       - "8080:8080" # Web UI
       - "6881:6881" # TCP incoming connections
       - "6881:6881/udp" # UDP incoming connections

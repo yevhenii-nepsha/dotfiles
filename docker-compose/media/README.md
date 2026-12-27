@@ -55,42 +55,18 @@ docker compose up -d navidrome
 
 ### qBittorrent
 
-qBittorrent is configured for **localhost-only access** for security.
+The Web UI is reachable from the local network and protected by its password:
 
-#### Option 1: SSH Tunnel (Recommended)
-
-```bash
-# Create SSH tunnel
-ssh -L 8080:localhost:8080 <username>@<server-ip>
-
-# Keep terminal open and access in browser
-http://localhost:8080
-```
-
-**For background tunnel**:
-```bash
-# Start tunnel in background
-ssh -fN -L 8080:localhost:8080 <username>@<server-ip>
-
-# Kill tunnel when done
-pkill -f "ssh.*8080:localhost:8080"
-```
+- **Local network**: `http://<server-ip>:8080`
 
 **Default credentials**:
 - Username: `admin`
 - Password: `adminadmin`
 - ⚠️ Change password on first login!
 
-#### Option 2: Local Network Access
-
-If you need direct access from local network, modify `compose.yml`:
-
-```yaml
-ports:
-  - "8080:8080"  # Instead of 127.0.0.1:8080:8080
-```
-
-⚠️ **Warning**: Only use this if server is not exposed to internet.
+⚠️ **Warning**: Do not forward port 8080 on the router. To restrict the Web UI
+to the server itself, use `127.0.0.1:8080:8080` in `compose.yml` and connect
+through an SSH tunnel: `ssh -L 8080:localhost:8080 <username>@<server-ip>`.
 
 ## Configuration
 
@@ -134,7 +110,7 @@ See `.env.example` for all available variables:
 
 ## Security Features
 
-- **Localhost binding**: qBittorrent Web UI only accessible via localhost
+- **LAN access only**: qBittorrent Web UI is not routed through the tunnel
 - **Isolated network**: All services in dedicated Docker network
 - **No privilege escalation**: `no-new-privileges` security option enabled
 - **Health checks**: Automatic container health monitoring
