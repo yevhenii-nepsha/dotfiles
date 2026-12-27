@@ -95,6 +95,12 @@ zsolo() {
 # System
 alias sysupdate="brew update && brew upgrade --greedy && brew cleanup"
 
+# Eject an external disk; on failure, list the processes holding it (usage: ejectd photography)
+ejectd() {
+  [[ -n "$1" ]] || { echo "usage: ejectd <volume>"; return 1; }
+  diskutil eject "/Volumes/$1" || lsof +f -- "/Volumes/$1"
+}
+
 # Python
 alias pvd="deactivate"
 
