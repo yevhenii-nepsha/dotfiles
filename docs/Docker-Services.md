@@ -111,6 +111,40 @@ docker compose pull
 docker compose up -d --force-recreate
 ```
 
+### Automatic Updates
+
+`scripts/update-media-containers.sh` updates Navidrome, qBittorrent and the tunnel every Sunday at 05:00. Spotyist is built from its own repo and is not included.
+
+- Does nothing if `/Volumes/archive` is not mounted or Docker is not running
+- Backs up the Navidrome database and the qBittorrent config to `~/Backups/media-server/<timestamp>/` before updating them
+- Tags the previous image as `rollback-<timestamp>`
+- Keeps the 4 newest backups and rollback images
+- Logs to `~/Library/Logs/media-server-update.log` and shows a notification on failure
+
+```bash
+# Enable (once per server, after ./install)
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.dotfiles.media-server-update.plist
+
+# Run now
+launchctl kickstart gui/$(id -u)/com.dotfiles.media-server-update
+
+# Disable
+launchctl bootout gui/$(id -u)/com.dotfiles.media-server-update
+```
+
+**Rollback** (Navidrome as an example). An older version cannot read a migrated database, so restore the backup too:
+
+```bash
+cd ~/docker-compose/media
+docker compose stop navidrome
+# Pin the previous version in compose.yml, e.g. image: deluan/navidrome:0.66.0
+rm <data-path>/navidrome.db*
+cp -p ~/Backups/media-server/<timestamp>/navidrome/navidrome.db* <data-path>/
+docker compose up -d navidrome
+```
+
+A pinned version is not updated until the tag in `compose.yml` is changed back.
+
 ## Cloudflare Tunnel Configuration
 
 The tunnel runs as the `cloudflared-tunnel` container inside the media stack, started with `tunnel run --token`. Ingress is therefore managed remotely in the Cloudflare dashboard, not in a local file. The host `~/.cloudflared/config.yml` is a leftover from an earlier host-run setup and is not used — the old `homebrew.mxcl.cloudflared` launchd daemon has been removed.
