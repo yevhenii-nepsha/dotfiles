@@ -7,7 +7,6 @@
 # ============================================================================
 # PROGRAMMING LANGUAGES & RUNTIMES
 # ============================================================================
-brew "rust"                          # Rust programming language
 brew "node"                          # JavaScript runtime
 brew "python@3.13"                   # Python 3.13
 
@@ -27,8 +26,6 @@ brew "shellspec"                     # BDD test framework for shell (zsh mode)
 # ============================================================================
 brew "uv"                            # Fast Python package installer and resolver
 brew "ruff"                          # Fast Python linter and formatter
-brew "pyright"                       # Python static type checker
-brew "isort"                         # Python import sorter
 
 # ============================================================================
 # MODERN CLI TOOLS (Rust-based replacements)
@@ -60,22 +57,12 @@ brew "htop"                          # Interactive process viewer
 # ============================================================================
 # DOWNLOAD & MEDIA TOOLS
 # ============================================================================
-brew "yt-dlp"                        # YouTube and media downloader
-brew "aria2"                         # Multi-protocol download utility
 brew "ffmpeg"                        # Video/audio converter and processor
 
 # ============================================================================
 # SECURITY
 # ============================================================================
 brew "gnupg"                         # GNU Privacy Guard (GPG)
-
-# ============================================================================
-# AWS DEVELOPMENT
-# ============================================================================
-brew "awscli"                        # AWS command-line interface (v2)
-brew "aws-sam-cli"                   # Serverless Application Model CLI
-brew "aws-cdk"                       # Cloud Development Kit (IaC)
-cask "aws-vault-binary"              # Secure AWS credential storage
 
 # ============================================================================
 # CONTAINERS
@@ -93,8 +80,6 @@ cask "claude-code"                   # Claude Code CLI tool
 cask "kitty"                         # GPU-accelerated terminal emulator
 cask "firefox@developer-edition"     # Firefox Developer Edition
 cask "1password"                     # Password manager
-cask "keka"                          # Archive manager
-cask "nordvpn"                       # VPN client
 
 # ============================================================================
 # FONTS (Nerd Fonts installed via getnf in scripts/setup-nerd-fonts.py)

@@ -6,8 +6,10 @@ This script:
 - Installs getnf tool if not present
 - Fetches list of all available Nerd Fonts
 - Installs all fonts automatically (skips already installed)
+- Does nothing on the server profile, where no app needs them
 """
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -48,6 +50,15 @@ def log_error(msg: str) -> None:
 def check_command(cmd: str) -> bool:
     """Check if command exists in PATH."""
     return which(cmd) is not None
+
+
+def is_server_profile() -> bool:
+    """Check the dotfiles profile, in the same order as setup_homebrew.zsh."""
+    profile = os.environ.get("DOTFILES_PROFILE", "")
+    profile_file = Path.home() / ".dotfiles-profile"
+    if not profile and profile_file.is_file():
+        profile = profile_file.read_text()
+    return profile.strip() == "server"
 
 
 def install_getnf() -> bool:
@@ -137,6 +148,10 @@ def main() -> int:
     print()
     log_info("Setting up Nerd Fonts via getnf")
     print()
+
+    if is_server_profile():
+        log_info("Server profile, skipping Nerd Fonts installation")
+        return 0
 
     # Check dependencies
     if not check_command("curl"):

@@ -5,7 +5,7 @@
 # Most services run in Docker, so this file is intentionally minimal.
 #
 # Note: Essential tools (neovim, zellij, kitty, firefox, 1password,
-# keka, nordvpn, docker-desktop, claude-code) are in base.Brewfile and
+# docker-desktop, claude-code) are in base.Brewfile and
 # will be installed automatically.
 
 # ============================================================================

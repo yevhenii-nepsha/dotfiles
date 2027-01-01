@@ -35,5 +35,26 @@ cask "iina"                          # Modern video player for macOS
 cask "aldente"                       # Battery charge limiter for MacBook
 cask "google-drive"                  # Google Drive sync client
 cask "xquartz"                       # X11 for macOS (required by some apps)
+cask "keka"                          # Archive manager
+cask "nordvpn"                       # VPN client
 
+# ============================================================================
+# DEVELOPMENT TOOLS
+# ============================================================================
+brew "rust"                          # Rust programming language
+brew "pyright"                       # Python static type checker
+brew "isort"                         # Python import sorter
 
+# ============================================================================
+# DOWNLOAD TOOLS
+# ============================================================================
+brew "yt-dlp"                        # YouTube and media downloader
+brew "aria2"                         # Multi-protocol download utility
+
+# ============================================================================
+# AWS DEVELOPMENT
+# ============================================================================
+brew "awscli"                        # AWS command-line interface (v2)
+brew "aws-sam-cli"                   # Serverless Application Model CLI
+brew "aws-cdk"                       # Cloud Development Kit (IaC)
+cask "aws-vault-binary"              # Secure AWS credential storage

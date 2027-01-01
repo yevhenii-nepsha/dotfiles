@@ -60,8 +60,11 @@ The installation automatically:
 - Terminal: tmux, kitty
 - Modern CLI: eza, bat, ripgrep, fd, fzf, zoxide
 - Git tools: lazygit, gh, git-delta
-- Python: uv, ruff, pipx, pyright
-- Languages: rust, node, python
+- Python: uv, ruff
+- Languages: node, python
+
+**Development Tools** (from `local.Brewfile`):
+- rust, pyright, isort, AWS CLI tools, yt-dlp, aria2
 
 **GUI Applications** (from `local.Brewfile`):
 - Development: Claude Code CLI, Podman (Docker alternative)
