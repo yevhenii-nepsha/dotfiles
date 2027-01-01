@@ -31,7 +31,6 @@
     - ~/.local/bin
     - ~/.dotfiles-backups
     - ~/.git-hooks
-    - ~/docker-compose
 
 # ============================================================================
 # SYMLINKS - Core dotfiles (home directory)
@@ -104,28 +103,6 @@
 
     ~/.config/musikcube/hotkeys.json:
       path: config/musikcube/hotkeys.json
-
-# ============================================================================
-# SYMLINKS - Docker Compose (server profile only)
-# ============================================================================
-- link:
-    ~/docker-compose/media:
-      path: docker-compose/media
-      if: '[ -f ~/.dotfiles-profile ] && [ "$(cat ~/.dotfiles-profile)" = "server" ]'
-    ~/docker-compose/README.md:
-      path: docker-compose/README.md
-      if: '[ -f ~/.dotfiles-profile ] && [ "$(cat ~/.dotfiles-profile)" = "server" ]'
-
-# ============================================================================
-# SYMLINKS - LaunchAgents (server profile only)
-# ============================================================================
-- link:
-    ~/Library/LaunchAgents/com.dotfiles.media-server.plist:
-      path: launchd/com.dotfiles.media-server.plist
-      if: '[ -f ~/.dotfiles-profile ] && [ "$(cat ~/.dotfiles-profile)" = "server" ]'
-    ~/Library/LaunchAgents/com.dotfiles.media-server-update.plist:
-      path: launchd/com.dotfiles.media-server-update.plist
-      if: '[ -f ~/.dotfiles-profile ] && [ "$(cat ~/.dotfiles-profile)" = "server" ]'
 
 # ============================================================================
 # SHELL COMMANDS - Setup and validation
