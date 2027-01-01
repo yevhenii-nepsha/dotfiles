@@ -188,12 +188,11 @@ brew bundle cleanup --force
 
 #### Docker Services
 
-Docker Compose configurations are automatically symlinked on server profile:
+`./install` does not set up the Docker services. Their configuration is in the separate homelab repo, cloned at `~/homelab` on the server:
 
 ```bash
-# After installation, Docker configs are at:
-~/docker-compose/media/compose.yml
-~/docker-compose/README.md
+~/homelab/docker-compose/media/compose.yml
+~/homelab/docs/Docker-Services.md
 ```
 
 For Docker service setup, see [Docker Services Documentation](Docker-Services.md).

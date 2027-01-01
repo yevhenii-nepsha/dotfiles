@@ -507,7 +507,7 @@ ls -la ~/.config/tmux/plugins/
 **Diagnosis:**
 ```bash
 # Check tunnel logs
-cd ~/docker-compose/media
+cd ~/homelab/docker-compose/media
 docker compose logs tunnel
 
 # Verify token is set
@@ -518,7 +518,7 @@ docker compose config | grep TUNNEL_TOKEN
 
 1. Check `.env` file:
    ```bash
-   cd ~/docker-compose/media
+   cd ~/homelab/docker-compose/media
    cat .env
    # Verify TUNNEL_TOKEN is set
    ```
@@ -551,7 +551,7 @@ docker compose config | grep TUNNEL_TOKEN
 docker ps | grep navidrome
 
 # Check logs
-cd ~/docker-compose/media
+cd ~/homelab/docker-compose/media
 docker compose logs navidrome
 
 # Verify port is listening
@@ -562,7 +562,7 @@ lsof -i :4533
 
 1. Restart Navidrome:
    ```bash
-   cd ~/docker-compose/media
+   cd ~/homelab/docker-compose/media
    docker compose restart navidrome
    ```
 
@@ -966,7 +966,7 @@ cd ~/.dotfiles
 #### Reset Docker Services
 
 ```bash
-cd ~/docker-compose/media
+cd ~/homelab/docker-compose/media
 
 # Stop and remove containers
 docker compose down
